@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../services/date_helper.dart';
 import '../state/habit_state.dart';
 import 'add_habit_sheet.dart';
+import 'week_grid.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -30,19 +31,27 @@ class _HomePageState extends State<HomePage> {
       appBar: AppBar(title: const Text('streaklet')),
       body: state.habits.isEmpty
           ? const Center(child: Text('add your first habit  →'))
-          : ListView.builder(
+          : ListView.separated(
               itemCount: state.habits.length,
+              separatorBuilder: (_, __) => const Divider(height: 0),
               itemBuilder: (ctx, i) {
                 final h = state.habits[i];
                 final done = h.id != null && state.daysFor(h.id!).contains(t);
+                final color = Color(h.colorValue);
                 return ListTile(
                   leading: Icon(
                     done ? Icons.check_circle : Icons.radio_button_unchecked,
-                    color: done ? Color(h.colorValue) : Colors.grey,
+                    color: done ? color : Colors.grey,
                   ),
                   title: Text(h.name),
-                  subtitle: Text(
-                    h.id == null ? '' : '${state.daysFor(h.id!).length} day(s)',
+                  subtitle: Padding(
+                    padding: const EdgeInsets.only(top: 6),
+                    child: WeekGrid(
+                      doneDays: h.id == null
+                          ? const {}
+                          : state.daysFor(h.id!),
+                      color: color,
+                    ),
                   ),
                   onTap: () {
                     if (h.id != null) {
