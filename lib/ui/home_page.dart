@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../services/date_helper.dart';
+import '../services/streak.dart';
 import '../state/habit_state.dart';
 import 'add_habit_sheet.dart';
 import 'week_grid.dart';
@@ -38,6 +39,8 @@ class _HomePageState extends State<HomePage> {
                 final h = state.habits[i];
                 final done = h.id != null && state.daysFor(h.id!).contains(t);
                 final color = Color(h.colorValue);
+                final days = h.id == null ? const <String>{} : state.daysFor(h.id!);
+                final s = currentStreak(days, DateTime.now());
                 return ListTile(
                   leading: Icon(
                     done ? Icons.check_circle : Icons.radio_button_unchecked,
@@ -46,11 +49,12 @@ class _HomePageState extends State<HomePage> {
                   title: Text(h.name),
                   subtitle: Padding(
                     padding: const EdgeInsets.only(top: 6),
-                    child: WeekGrid(
-                      doneDays: h.id == null
-                          ? const {}
-                          : state.daysFor(h.id!),
-                      color: color,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        WeekGrid(doneDays: days, color: color),
+                        Text('$s d', style: Theme.of(context).textTheme.labelMedium),
+                      ],
                     ),
                   ),
                   onTap: () {
