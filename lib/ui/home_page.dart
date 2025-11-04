@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../models/habit.dart';
 import '../services/date_helper.dart';
 import '../services/streak.dart';
 import '../state/habit_state.dart';
@@ -21,6 +22,24 @@ class _HomePageState extends State<HomePage> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       context.read<HabitState>().load();
     });
+  }
+
+  Future<void> _confirmDelete(Habit h) async {
+    if (h.id == null) return;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text('delete "${h.name}"?'),
+        content: const Text('This will remove all logged days.'),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('cancel')),
+          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('delete')),
+        ],
+      ),
+    );
+    if (ok == true && mounted) {
+      context.read<HabitState>().removeHabit(h.id!);
+    }
   }
 
   @override
@@ -62,6 +81,7 @@ class _HomePageState extends State<HomePage> {
                       context.read<HabitState>().toggleToday(h.id!);
                     }
                   },
+                  onLongPress: () => _confirmDelete(h),
                 );
               },
             ),
