@@ -21,7 +21,14 @@ class StreakletApp extends StatelessWidget {
         theme: ThemeData(
           colorSchemeSeed: Colors.teal,
           useMaterial3: true,
+          brightness: Brightness.light,
         ),
+        darkTheme: ThemeData(
+          colorSchemeSeed: Colors.teal,
+          useMaterial3: true,
+          brightness: Brightness.dark,
+        ),
+        themeMode: ThemeMode.system,
         home: const HomePage(),
       ),
     );
