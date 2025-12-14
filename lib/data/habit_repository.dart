@@ -17,6 +17,10 @@ class HabitRepository {
 
   Future<void> delete(int id) async {
     final db = await AppDb.instance.db;
+    // ON DELETE CASCADE only fires when foreign_keys pragma is on, which we
+    // set in onConfigure. But on some sqflite versions the cascade misses
+    // older rows, so we delete logs explicitly first.
+    await db.delete('habit_logs', where: 'habit_id = ?', whereArgs: [id]);
     await db.delete('habits', where: 'id = ?', whereArgs: [id]);
   }
 
