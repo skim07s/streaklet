@@ -42,6 +42,21 @@ class _HomePageState extends State<HomePage> {
     }
   }
 
+  Widget _emptyState() {
+    return Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(Icons.checklist_rtl, size: 64, color: Colors.grey.withOpacity(0.5)),
+          const SizedBox(height: 12),
+          const Text('no habits yet'),
+          const SizedBox(height: 4),
+          const Text('tap + to add one', style: TextStyle(color: Colors.grey)),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final state = context.watch<HabitState>();
@@ -50,7 +65,7 @@ class _HomePageState extends State<HomePage> {
     return Scaffold(
       appBar: AppBar(title: const Text('streaklet')),
       body: state.habits.isEmpty
-          ? const Center(child: Text('add your first habit  →'))
+          ? _emptyState()
           : ListView.separated(
               itemCount: state.habits.length,
               separatorBuilder: (_, __) => const Divider(height: 0),
