@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 import '../models/habit.dart';
@@ -93,6 +94,7 @@ class _HomePageState extends State<HomePage> {
                   ),
                   onTap: () {
                     if (h.id != null) {
+                      HapticFeedback.selectionClick();
                       context.read<HabitState>().toggleToday(h.id!);
                     }
                   },
